@@ -33,6 +33,7 @@ Read `rulebook.md` before adding crates, docs or tests; it is the single source 
 - Editions differ per crate: `tilemap_renderer`, `tilemap_scene`, `behaviour_tree`, `minwgpu`, `minvulkan` and the `shader_chunks*` crates are 2024, the rest 2021. Check the crate's `Cargo.toml`.
 - Fixing a pre-existing bug (or when review asks for a BUG record): add `task/bug/completed/NNN_<crate>_<summary>.md` (copy a recent one), a row in `task/bug/readme.md`, bump `highest_id` in `task/readme.md`, put `Fix(BUG-NNN)` / `(BUG-NNN)` in the fix commit or comment, and mark the test with `// test_kind: bug_reproducer(BUG-NNN)`. Take NNN as the max `BUG-[0-9]+` across all remote branches, not just `highest_id`: open PRs claim numbers in parallel.
 - After merging master into a branch: compile and test each touched crate even if the merge was clean. Master renames functions verb_noun → noun_verb (`apply_blend` → `blend_apply`); new code on the branch that calls an old name merges without conflict and only the compiler catches it. If master deleted a `spec.md` in favour of `docs/`, accept the deletion.
+- Commit messages follow Conventional Commits (`fix(renderer): ...`, `docs(webgl): ...`) and say why the change was needed, not only what changed.
 
 ## Gotchas
 
